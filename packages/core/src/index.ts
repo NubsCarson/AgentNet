@@ -182,7 +182,31 @@ export type { MigrationReport } from "./account/migrate.js";
 // session-key lifetime policy: ephemeral (memory, default) vs persisted (KeyVault).
 // A surface picks one to enable "local storage mode"; default stays ephemeral.
 export { ephemeralKey, persistedKey } from "./account/keyPolicy.js";
-export type { KeyPolicy, KeyVault } from "./account/keyPolicy.js";
+export type { KeyPolicy, KeyVault, EphemeralKeyOptions } from "./account/keyPolicy.js";
+// post-quantum symmetric vault key helpers (multi-device passphrase sync + local 0600 opt-in).
+export {
+  VAULT_KEY_STORAGE_ID,
+  VAULT_KEY_WRAP_ALG,
+  VAULT_KEY_WRAP_MIN_ITERATIONS,
+  VAULT_KEY_WRAP_MAX_ITERATIONS,
+  VAULT_KEY_MIN_PASSPHRASE_LENGTH,
+  generateVaultKey,
+  wrapVaultKeyWithPassphrase,
+  unwrapVaultKeyWithPassphrase,
+  syncVaultKey,
+  loadOrCreateLocalVaultKey,
+  saveLocalVaultKey,
+} from "./core/crypto.js";
+export type {
+  SessionKey,
+  DeriveSessionKeyOptions,
+  DecryptOptions,
+  SyncVaultKeyMode,
+  VaultKeySyncStorage,
+  SelfEncryptedBlobV2,
+  WrappedVaultKeyV1,
+  SyncVaultKeyResult,
+} from "./core/crypto.js";
 export { agentnetFolderLink } from "./account/storage/gdrive.js";
 export type { CloudStatus } from "./account/storage/mirror.js";
 export { startGoogleLogin, startGoogleLoginFixed } from "./account/storage/oauth.js";

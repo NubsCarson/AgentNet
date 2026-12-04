@@ -59,8 +59,9 @@ it("keeps pagination stable when new messages and a new chain arrive", async () 
     wallet = testWallet(222),
     a = new SessionStore(wallet, storage),
     b = new SessionStore(wallet, storage);
+  const baseTs = Date.now() + 10_000;
   for (let i = 0; i < 45; i++)
-    await (i % 2 ? a : b).appendMessage(meta, msg(`old${i}`));
+    await (i % 2 ? a : b).appendMessage(meta, msg(`old${i}`, baseTs + i));
   const reader = new SessionStore(wallet, storage),
     page = await reader.loadLatest("shared");
   expect(page.messages).toHaveLength(PAGE_SIZE);

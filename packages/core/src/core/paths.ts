@@ -34,6 +34,18 @@ export function tokensDir(): string {
   return join(rootDir(), "tokens");
 }
 
+/** Local-only 256-bit CSPRNG vault keys (per wallet address). Never synced/committed. */
+export function vaultKeysDir(): string {
+  return join(rootDir(), "vault-keys");
+}
+
+export function vaultKeyFile(address: string): string {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(address)) {
+    throw new Error(`Invalid wallet address for vault key path: ${address}`);
+  }
+  return join(vaultKeysDir(), `${address}.key`);
+}
+
 /** Local session-log dir (local backend, or a cache for cloud backends). */
 export function sessionsDir(): string {
   return join(rootDir(), "sessions");
